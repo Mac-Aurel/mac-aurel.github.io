@@ -1,5 +1,7 @@
 # Portfolio de Mac-Aurel Laourou
 
+Site en ligne : https://mac-aurel.github.io
+
 Un parcours à explorer en 3D : la caméra tourne autour du personnage pendant le défilement et s'arrête sur un sticker à chaque étape.
 
 React Three Fiber, TypeScript et Vite. Site statique, sans serveur ni clé d'API.
