@@ -1146,3 +1146,10 @@ canvas {
     .tl-body { background: rgba(10, 13, 20, 0.62); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scroll-cue *, .about-intro, .loading-ring { animation: none; } }
+
+/* image fixe quand la 3D est indisponible */
+.scene-secours {
+  position: absolute;
+  inset: 0;
+  background: #9fae88 center top / cover no-repeat;
+}

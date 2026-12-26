@@ -8,6 +8,7 @@ import { Personnage } from './scene/Personnage'
 import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
 import Works from './ui/Works'
+import Secours3D from './ui/Secours3D'
 import LoadingScreen from './ui/LoadingScreen'
 import { GitHub } from './ui/SocialIcons'
 import { COPY, LIENS, type Lang } from './data/i18n'
@@ -62,10 +63,12 @@ export default function App() {
     <>
       <LoadingScreen progres={progres} pret={pret} />
       <div className="scene-bg" aria-hidden="true">
+        <Secours3D image>
         <Canvas shadows={{ type: THREE.PCFSoftShadowMap }} dpr={[1, 1.5]} camera={{ position: [0, -1, 19], fov: 24, near: 0.5, far: 120 }} gl={{ antialias: false, stencil: false, depth: true, toneMapping: THREE.ACESFilmicToneMapping }}>
           <color attach="background" args={['#0a0e16']} />
           {perso && <Scene perso={perso} />}
         </Canvas>
+        </Secours3D>
       </div>
       <motion.div className="scrim" style={{ opacity: scrimOpacity }} aria-hidden="true" />
       <motion.div className="hero-gradient" style={{ opacity: chromeOpacity }} aria-hidden="true" />
@@ -85,7 +88,7 @@ export default function App() {
         <div className="hero-meta hm-right">{c.lieu}</div>
       </motion.div>
 
-      <NoiseOverlay />
+      <Secours3D><NoiseOverlay /></Secours3D>
       <main className="content">
         <Hero lang={lang} cueOpacity={cueOpacity} />
         <Resume lang={lang} />

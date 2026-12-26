@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, invalidate, useFrame } from '@react-three/fiber'
 import { DoubleSide, Vector2 } from 'three'
 const CONFIG = { zIndex: 100, opacity: 0.5, alpha: 1 }
-const SHADER_VERSION = 'noise-v1'
+const SHADER_VERSION = 'noise-v2'
 const num = (v: number) => v.toFixed(3)
 
 const vertexShader = /* glsl */ `
@@ -52,7 +52,10 @@ const fragmentShader = /* glsl */ `
     color += vec3(mask);
     color *= hash(pixel / uResolution.y * 200.0 + 1000.0*hash(vec2(frame * 0.3))) * 4.0;
     color = clamp(color, 0.0, 1.0);
-    gl_FragColor = vec4(color, ${num(CONFIG.alpha)});
+    // équivalent d'un « multiply » en transparence simple : aucune extension de navigateur ne peut le casser
+    vec3 ombre = (1.0 - color) * ${num(CONFIG.opacity)};
+    float a = max(ombre.r, max(ombre.g, ombre.b));
+    gl_FragColor = vec4((a - ombre) * 0.5 / max(a, 0.001), a * ${num(CONFIG.alpha)});
   }
 `
 
@@ -113,11 +116,10 @@ export default function NoiseOverlay() {
         overflow: 'hidden',
         pointerEvents: 'none',
         zIndex: CONFIG.zIndex,
-        mixBlendMode: 'multiply',
       }}
     >
       <Canvas
-        style={{ width: '100%', height: '100%', opacity: CONFIG.opacity, pointerEvents: 'none' }}
+        style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
         frameloop="demand"
         camera={{ position: [0, 0, 1] }}
         gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
